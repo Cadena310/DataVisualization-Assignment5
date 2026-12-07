@@ -3,8 +3,6 @@
 
 > Data Visualization. US flights from March 1, 2026, shown as two linked views: a node-link map of routes between the 69 busiest airports and an airport-to-airport adjacency matrix colored by flight count. An airline dropdown and a time-range slider filter both views. Hovering over a matrix cell highlights its route and both airports on the map. Hovering over an airport code highlights every route from or to that airport. The last part is a hexbin density map of more than 6 million aircraft position reports, queried from Parquet with DuckDB.
 
-![Flight map and adjacency matrix shown side by side](images/map-and-matrix.png)
-
 **Installation**
 ---
 1. `git clone https://github.com/Cadena310/DataVisualization-Assignment5.git`
@@ -114,6 +112,10 @@ htl.html`<style>
   ${adjMatrix}
 </div>`
 ```
+
+![Flight map and adjacency matrix shown side by side](images/map-and-matrix.png)
+
+*Part 1 - Node-link route map (left) and adjacency matrix colored by flight count (right), all airlines, full day*
 
 ### Part 2 - Filtering
 **Goal:** an airline dropdown and a time-range slider that filter both views together.
@@ -245,6 +247,8 @@ mapHex = Plot.plot({
 ```
 
 ![Hexbin map of US flight path density on a log Magma color scale](images/hexbin.png)
+
+*Part 4 - Hexbin density map of 6+ million aircraft position reports (log Magma scale)*
 
 **Notes from tuning the hexbin:**
 - A linear scale (the default) hid most of the detail. A log scale with the Magma scheme showed the flight corridors clearly.
