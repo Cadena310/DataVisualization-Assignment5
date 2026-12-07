@@ -113,9 +113,9 @@ htl.html`<style>
 </div>`
 ```
 
-![Flight map and adjacency matrix shown side by side](images/map-and-matrix.png)
+![Flight map and adjacency matrix side by side, Southwest Airlines selected, one matrix cell boxed in red with its route highlighted on the map](images/part1-southwest-cell-highlight.png)
 
-*Part 1 - Node-link route map (left) and adjacency matrix colored by flight count (right), all airlines, full day*
+*Part 1 - Route map (left) and adjacency matrix (right) working together: with Southwest Airlines selected, hovering over one matrix cell boxes it in red and highlights that route in red (and both airports in orange) on the map*
 
 ### Part 2 - Filtering
 **Goal:** an airline dropdown and a time-range slider that filter both views together.
@@ -167,6 +167,10 @@ bothFilters = {
 }
 ```
 
+![Map and matrix filtered to Southwest Airlines only](images/part2-airline-filter.png)
+
+*Part 2 - Airline filter set to Southwest Airlines: both views redraw with only Southwest's routes, and the matrix color legend rescales from 10-30 down to 2-10 flights*
+
 ### Part 3 - Linked highlighting
 **Goal:** hovering over the matrix should highlight the matching elements on the map.
 
@@ -194,6 +198,10 @@ cells.on("pointerout", function(event, d) {
 });
 ```
 
+![Hovering one matrix cell highlights a single cross-country route on the map](images/part3-cell-highlight.png)
+
+*Part 3 - Cell → route: hovering over one matrix cell (red box) highlights that single route on the map, with all airlines shown*
+
 **Step 3: airport code → all of its routes.** Hovering over a column label (a destination) highlights every arrow *into* that airport. Hovering over a row label (an origin) highlights every arrow *out of* it.
 ```js
 xLabels.on("pointerover", function(event, d) {
@@ -209,6 +217,14 @@ yLabels.on("pointerover", function(event, d) {
 });
 // (matching pointerout handlers clear the highlights)
 ```
+
+![Hovering a destination column label highlights every route into that airport](images/part3-destination-label.png)
+
+*Part 3 - Destination label: hovering over a column label at the top of the matrix highlights every route flying into that airport*
+
+![Hovering an origin row label highlights every route out of that airport](images/part3-origin-label.png)
+
+*Part 3 - Origin label: hovering over a row label on the left of the matrix highlights every route departing from that airport*
 
 **Step 4: highlight styles.** These use the stroke and outline, so the cell's fill color (which encodes the count) stays visible.
 ```css
